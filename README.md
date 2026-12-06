@@ -55,4 +55,18 @@ Course_DBMS_HolyBird_Resort/
 ```
 
 ## DEMO
-Link demo Lỗi & Xử lý tranh chấp dữ liệu: **[demo-tranh-chap](https://drive.google.com/drive/u/5/folders/1cuGb23c1sASyhIVN9qcM1_1v6dmJtFDo)**
+* **Website trải nghiệm (Live Demo):** **[HolyBird Resort](https://course-dbms-holy-bird-resort.vercel.app)**
+* **Video demo Lỗi & Xử lý tranh chấp dữ liệu:** **[demo-tranh-chap](https://drive.google.com/drive/u/5/folders/1cuGb23c1sASyhIVN9qcM1_1v6dmJtFDo)**
+
+### Tài khoản dùng thử
+Bạn có thể truy cập trang đăng nhập tại **Log in** và sử dụng các tài khoản được tạo sẵn dưới đây:
+
+| Vai trò | Tên đăng nhập | Mật khẩu | Ghi chú |
+| :--- | :--- | :--- | :--- |
+| **Lễ tân / Quản lý (Staff)** | `ad_nmkhoi` | `1008` | Nhân viên Resort (Nguyễn Minh Khôi) — dùng được cả chức năng Lễ tân & Quản lý phòng/giá phòng |
+| **Lễ tân Đại lý (Staff)** | `ad_tbngoc` | `1008` | Nhân viên Đại lý Viettravel HCM (Trần Bảo Ngọc) |
+| **Khách hàng / Trưởng đoàn (Customer)** | `gd001` | `1008` | Đại diện đoàn `GD001` (Vũ Văn Thanh, gồm 5 thành viên `KH001`–`KH005`) |
+
+> **Lưu ý khi trải nghiệm:**
+> - Các chức năng quản trị danh mục phòng và cập nhật giá phòng (`/receptionist/manage-rooms`) được tích hợp chung trong tài khoản **Staff** (`ad_nmkhoi` hoặc `ad_tbngoc`).
+> - Bạn cũng có thể tự tạo thêm tài khoản khách hàng mới bằng cách đăng nhập **Staff** → vào mục tạo tài khoản đoàn (`/receptionist/create-account`) để hệ thống tự sinh `username` (`RESxxxx`) và `password` mới.
