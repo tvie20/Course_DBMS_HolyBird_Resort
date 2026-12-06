@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import Header from '../../components/Header'
 import { useLocation, useNavigate } from 'react-router-dom'
 import '../../App.css'
+import { API_BASE_URL } from '../../config/api'
 
 const PaymentPage = () => {
   const location = useLocation()
@@ -125,7 +126,7 @@ const PaymentPage = () => {
               paymentMethods: paymentMethods
           }
 
-          const res = await fetch('http://localhost:3000/api/receptionist/payment', {
+          const res = await fetch(`${API_BASE_URL}/api/receptionist/payment`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(payload)

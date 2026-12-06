@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import Header from '../../components/Header'
 import { useNavigate, useLocation } from 'react-router-dom' 
 import '../../App.css' 
+import { API_BASE_URL } from '../../config/api'
 
 const BookingDetail = () => {
   const navigate = useNavigate()
@@ -62,7 +63,7 @@ const BookingDetail = () => {
   const fetchRoomDetail = async () => {
       try {
           // Gọi API /api/rooms/:id mà ta đã tạo ở backend
-          const res = await fetch(`http://localhost:3000/api/rooms/${roomId}`);
+          const res = await fetch(`${API_BASE_URL}/api/rooms/${roomId}`);
           const data = await res.json();
           if (data.success) {
               setApiRoomData(data.data);
@@ -73,7 +74,7 @@ const BookingDetail = () => {
   }
 
   const bookRoomAPI = async (payload) => {
-    const res = await fetch('http://localhost:3000/api/booking/book-room', {
+    const res = await fetch(`${API_BASE_URL}/api/booking/book-room`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -83,7 +84,7 @@ const BookingDetail = () => {
 
   const fetchBookingList = async () => {
     try {
-        const res = await fetch('http://localhost:3000/api/bookings')
+        const res = await fetch(`${API_BASE_URL}/api/bookings`)
         const data = await res.json()
         if (data.success) setBookingList(data.data)
     } catch (err) { console.error(err) }
@@ -91,7 +92,7 @@ const BookingDetail = () => {
 
   const fetchMembers = async (maGiaoDich) => {
     try {
-        const res = await fetch(`http://localhost:3000/api/booking/${maGiaoDich}/members`)
+        const res = await fetch(`${API_BASE_URL}/api/booking/${maGiaoDich}/members`)
         const data = await res.json()
         if (data.success) {
             const mappedMembers = data.data.map(m => ({

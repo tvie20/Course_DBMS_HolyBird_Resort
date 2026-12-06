@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import Header from '../../components/Header'
 import '../../App.css' 
+import { API_BASE_URL } from '../../config/api'
 
 const ManageRooms = () => {
   // --- STATE ---
@@ -19,11 +20,11 @@ const ManageRooms = () => {
         setLoading(true)
         
         // API 1: Lấy thống kê loại phòng (Card)
-        const resTypes = await fetch('http://localhost:3000/api/receptionist/room-types')
+        const resTypes = await fetch(`${API_BASE_URL}/api/receptionist/room-types`)
         const dataTypes = await resTypes.json()
 
         // API 2: Lấy danh sách chi tiết phòng (Table)
-        const resRooms = await fetch('http://localhost:3000/api/receptionist/rooms')
+        const resRooms = await fetch(`${API_BASE_URL}/api/receptionist/rooms`)
         const dataRooms = await resRooms.json()
 
         if (dataTypes.success) setRoomTypes(dataTypes.data)
@@ -64,7 +65,7 @@ const ManageRooms = () => {
       }
 
       try {
-          const res = await fetch('http://localhost:3000/api/receptionist/update-price', {
+          const res = await fetch(`${API_BASE_URL}/api/receptionist/update-price`, {
               method: 'PUT',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ 

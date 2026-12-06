@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import Header from '../../components/Header';
 import '../../App.css'; 
+import { API_BASE_URL } from '../../config/api';
 
 const ReceptionistCreateAccount = () => {
     const navigate = useNavigate();
@@ -81,7 +82,7 @@ const ReceptionistCreateAccount = () => {
                 endDate: formData.toDate
             };
 
-            const response = await fetch('http://localhost:3000/api/create-visitor', {
+            const response = await fetch(`${API_BASE_URL}/api/create-visitor`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

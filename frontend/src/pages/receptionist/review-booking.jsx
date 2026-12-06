@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Header from '../../components/Header';
 import { useNavigate } from 'react-router-dom';
 import '../../App.css'; 
+import { API_BASE_URL } from '../../config/api';
 
 const ReceptionistReviewBooking = () => {
   const navigate = useNavigate();
@@ -30,7 +31,7 @@ const ReceptionistReviewBooking = () => {
   const fetchBookings = async () => {
     try {
         if (!isProcessing) setLoading(true);
-        const res = await fetch('http://localhost:3000/api/receptionist/bookings');
+        const res = await fetch(`${API_BASE_URL}/api/receptionist/bookings`);
         const data = await res.json();
         if (data.success) {
             setGroups(data.data);
@@ -82,9 +83,9 @@ const ReceptionistReviewBooking = () => {
       const { type, maPhong, maGiaoDich, maCTGD } = modalConfig;
       let apiUrl = '', payload = {};
 
-      if (type === 'checkin') { apiUrl = 'http://localhost:3000/api/receptionist/check-in'; payload = { maPhong, maGiaoDich }; }
-      else if (type === 'checkout') { apiUrl = 'http://localhost:3000/api/receptionist/check-out'; payload = { maPhong, maGiaoDich, maCTGD }; }
-      else if (type === 'cancel') { apiUrl = 'http://localhost:3000/api/receptionist/cancel'; payload = { maPhong, maGiaoDich }; }
+      if (type === 'checkin') { apiUrl = `${API_BASE_URL}/api/receptionist/check-in`; payload = { maPhong, maGiaoDich }; }
+      else if (type === 'checkout') { apiUrl = `${API_BASE_URL}/api/receptionist/check-out`; payload = { maPhong, maGiaoDich, maCTGD }; }
+      else if (type === 'cancel') { apiUrl = `${API_BASE_URL}/api/receptionist/cancel`; payload = { maPhong, maGiaoDich }; }
 
       setIsProcessing(true);
       try {
@@ -126,7 +127,7 @@ const ReceptionistReviewBooking = () => {
       }
       setIsProcessing(true);
       try {
-          const res = await fetch('http://localhost:3000/api/receptionist/add-compensation', {
+          const res = await fetch(`${API_BASE_URL}/api/receptionist/add-compensation`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(compData)
